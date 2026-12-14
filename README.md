@@ -119,6 +119,7 @@ pet-game/
 ├── pet-game.ino          setup() and loop() only
 ├── secrets.h             your WiFi / OTA passwords (not in git)
 ├── README.md
+├── LICENSE
 ├── docs/images/          screenshots for this README
 └── src/
     ├── core/   config.h, game_types.h, util.*
@@ -169,3 +170,13 @@ in the sketch root; open files under `src/` with File > Open or another editor.
 ## Reset the pet
 
 Settings → Pet → Reset pet, or hold the Call icon for 5 s on the game page.
+
+## License
+
+MIT – see [LICENSE](LICENSE). Copyright (c) 2026 siraom15.
+
+Third-party code used by this sketch keeps its own license:
+[LovyanGFX](https://github.com/lovyan03/LovyanGFX) (FreeBSD),
+[ArduinoJson](https://github.com/bblanchon/ArduinoJson) (MIT),
+[arduino-esp32](https://github.com/espressif/arduino-esp32) (LGPL-2.1).
+None of their source is copied into this repository.
