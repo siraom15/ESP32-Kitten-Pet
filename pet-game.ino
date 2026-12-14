@@ -6,27 +6,36 @@
 //  Board package: esp32 by Espressif 3.3.x
 //  Wiring: images/full-wiring-ch2.png
 //
-//  Files in this sketch folder (Arduino IDE shows each one as a tab):
-//    pet-game.ino        setup() + loop(): starts everything and runs the main loop
-//    config.h            all tunable numbers: pins, game rules, timings, build options
-//    game_types.h        shared enums / structs (Pet, Settings, WeatherData, ...)
-//    display.h/.cpp      screen + touch setup, sprites, palettes, pixel-art drawing
-//    pet.h/.cpp          game rules, player actions, save/load, the cat's looks
-//    game_ui.h/.cpp      page 2: room, icon bars, feeding animation
-//    minigames.h/.cpp    Game icon: catch fish, pet the cat, whack-a-mouse
-//    widget.h/.cpp       page 1: date, time, weather, mini cat
-//    settings_ui.h/.cpp  page 3: settings screens + on-screen keyboard
-//    settings_store.h/.cpp  settings saved in flash
-//    weather.h/.cpp      Open-Meteo weather (background task on core 0)
-//    pet_net.h/.cpp      WiFi + clock (NTP) + upload over WiFi (OTA)
-//                        (not "network.h": on Windows it would hide the
-//                        core's Network.h, because file names ignore case)
-//    input.h/.cpp        touch: taps, swipes, long press
-//    backlight.h/.cpp    brightness, auto dim, auto off
-//    util.h/.cpp         small helpers (time, text)
-//    art.h, widget_art.h pixel art
-//    secrets.h           WiFi name/password (optional: WiFi can also be set in Settings)
-//                        + OTA_PASSWORD to allow uploading over WiFi
+//  Files (Arduino compiles the sketch root + everything under src/):
+//    pet-game.ino          setup() + loop(): starts everything and runs the main loop
+//    secrets.h             WiFi name/password (optional: WiFi can also be set in Settings)
+//                          + OTA_PASSWORD to allow uploading over WiFi. Not in git.
+//    src/core/
+//      config.h            all tunable numbers: pins, game rules, timings, build options
+//      game_types.h        shared enums / structs (Pet, Settings, WeatherData, ...)
+//      util.h/.cpp         small helpers (time, text)
+//    src/pet/
+//      pet.h/.cpp          game rules, player actions, save/load, the cat's looks
+//      minigames.h/.cpp    Game icon: catch fish, pet the cat, whack-a-mouse
+//    src/ui/
+//      display.h/.cpp      screen + touch setup, sprites, palettes, pixel-art drawing
+//      game_ui.h/.cpp      page 2: room, icon bars, feeding animation
+//      widget.h/.cpp       page 1: date, time, weather, mini cat
+//      settings_ui.h/.cpp  page 3: settings screens + on-screen keyboard
+//      input.h/.cpp        touch: taps, swipes, long press
+//      backlight.h/.cpp    brightness, auto dim, auto off
+//    src/net/
+//      pet_net.h/.cpp      WiFi + clock (NTP) + upload over WiFi (OTA)
+//                          (not "network.h": on Windows it would hide the
+//                          core's Network.h, because file names ignore case)
+//      weather.h/.cpp      Open-Meteo weather (background task on core 0)
+//      settings_store.h/.cpp  settings saved in flash, WiFi + OTA passwords
+//    src/art/
+//      art.h, widget_art.h pixel art
+//
+//  Includes use paths relative to the including file (e.g. "../core/config.h").
+//  Arduino IDE tabs show only the files in the sketch root; open files under
+//  src/ with File > Open or another editor.
 //
 //  Pages (like phone home screens), swipe LEFT = next page, swipe RIGHT = back:
 //    page 1 = widget (date, time, weather)  <- shown at boot
@@ -46,19 +55,19 @@
 //  Reset save: on the game page, hold the bottom-right "Call" icon for 5 seconds.
 // =====================================================================
 
-#include "config.h"
-#include "display.h"
-#include "pet.h"
-#include "game_ui.h"
-#include "minigames.h"
-#include "widget.h"
-#include "settings_ui.h"
-#include "settings_store.h"
-#include "weather.h"
-#include "pet_net.h"
-#include "input.h"
-#include "backlight.h"
-#include "util.h"
+#include "src/core/config.h"
+#include "src/ui/display.h"
+#include "src/pet/pet.h"
+#include "src/ui/game_ui.h"
+#include "src/pet/minigames.h"
+#include "src/ui/widget.h"
+#include "src/ui/settings_ui.h"
+#include "src/net/settings_store.h"
+#include "src/net/weather.h"
+#include "src/net/pet_net.h"
+#include "src/ui/input.h"
+#include "src/ui/backlight.h"
+#include "src/core/util.h"
 
 static uint32_t lastTick = 0, lastSave = 0, lastRender = 0;
 static uint32_t drawnWeatherVersion = 0;

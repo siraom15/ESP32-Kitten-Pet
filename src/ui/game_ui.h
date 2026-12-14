@@ -2,7 +2,7 @@
 //  game_ui.h - page 2: the pet's room, icon bars, feeding animation, mini-game
 // =====================================================================
 #pragma once
-#include "game_types.h"
+#include "../core/game_types.h"
 #include "display.h"
 
 extern Mode mode;               // what the room shows right now

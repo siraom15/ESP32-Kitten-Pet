@@ -2,7 +2,7 @@
 //  input.h - touch: taps, swipes between pages, long press
 // =====================================================================
 #pragma once
-#include "game_types.h"
+#include "../core/game_types.h"
 
 extern Page page;               // page on screen: widget (1) -> game (2) -> settings (3)
 

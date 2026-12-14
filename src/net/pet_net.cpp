@@ -4,12 +4,12 @@
 #include <Arduino.h>
 #include <WiFi.h>
 #include <ArduinoOTA.h>
-#include "config.h"
+#include "../core/config.h"
 #include "pet_net.h"
 #include "settings_store.h"
-#include "util.h"
-#include "display.h"
-#include "pet.h"
+#include "../core/util.h"
+#include "../ui/display.h"
+#include "../pet/pet.h"
 #include "weather.h"
 
 void startWiFi() {

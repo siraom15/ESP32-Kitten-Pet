@@ -3,7 +3,7 @@
 // =====================================================================
 #pragma once
 #include <Arduino.h>
-#include "game_types.h"
+#include "../core/game_types.h"
 
 extern volatile bool     weatherRefreshRequested;   // set true to fetch now
 extern volatile uint32_t weatherVersion;            // bumps after every fetch attempt

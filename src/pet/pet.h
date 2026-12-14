@@ -2,7 +2,7 @@
 //  pet.h - the pet: rules (Tamagotchi-style), actions, save/load, looks
 // =====================================================================
 #pragma once
-#include "game_types.h"
+#include "../core/game_types.h"
 
 extern Pet  pet;
 extern bool dirty;              // something changed that is not saved yet

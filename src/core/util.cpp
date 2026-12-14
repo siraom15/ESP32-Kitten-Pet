@@ -5,7 +5,7 @@
 #include <ctype.h>
 #include <esp_system.h>   // esp_reset_reason()
 #include "util.h"
-#include "settings_store.h"
+#include "../net/settings_store.h"
 
 uint32_t msSince(uint32_t now, uint32_t since) {
   return (int32_t)(now - since) > 0 ? now - since : 0;

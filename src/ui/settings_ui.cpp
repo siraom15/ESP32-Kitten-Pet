@@ -4,16 +4,16 @@
 // =====================================================================
 #include <Arduino.h>
 #include <WiFi.h>
-#include "config.h"
+#include "../core/config.h"
 #include "settings_ui.h"
-#include "settings_store.h"
+#include "../net/settings_store.h"
 #include "display.h"
-#include "pet.h"
+#include "../pet/pet.h"
 #include "game_ui.h"
-#include "weather.h"
-#include "art.h"
-#include "widget_art.h"
-#include "util.h"
+#include "../net/weather.h"
+#include "../art/art.h"
+#include "../art/widget_art.h"
+#include "../core/util.h"
 
 // ---------- settings page state ----------
 SetScreen setScreen = SS_HOME;

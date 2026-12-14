@@ -3,9 +3,9 @@
 // =====================================================================
 #include <Arduino.h>
 #include <Preferences.h>
-#include "config.h"
+#include "../core/config.h"
 #include "settings_store.h"
-#include "secrets.h"
+#include "../../secrets.h"
 
 Settings opt;
 

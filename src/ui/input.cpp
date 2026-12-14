@@ -2,16 +2,16 @@
 //  input.cpp - touch: taps, swipes between pages, long press
 // =====================================================================
 #include <Arduino.h>
-#include "config.h"
+#include "../core/config.h"
 #include "input.h"
 #include "display.h"
 #include "game_ui.h"
 #include "widget.h"
 #include "settings_ui.h"
-#include "weather.h"
+#include "../net/weather.h"
 #include "backlight.h"
-#include "pet.h"
-#include "minigames.h"
+#include "../pet/pet.h"
+#include "../pet/minigames.h"
 
 Page page = PAGE_WIDGET;            // boot on page 1 (widget)
 

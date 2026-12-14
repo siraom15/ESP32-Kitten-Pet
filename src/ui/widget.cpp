@@ -3,16 +3,16 @@
 // =====================================================================
 #include <Arduino.h>
 #include <WiFi.h>
-#include "config.h"
+#include "../core/config.h"
 #include "widget.h"
 #include "display.h"
-#include "weather.h"
-#include "pet.h"
+#include "../net/weather.h"
+#include "../pet/pet.h"
 #include "game_ui.h"
-#include "art.h"
-#include "widget_art.h"
-#include "util.h"
-#include "settings_store.h"
+#include "../art/art.h"
+#include "../art/widget_art.h"
+#include "../core/util.h"
+#include "../net/settings_store.h"
 
 uint32_t lastWidgetDraw = 0;
 

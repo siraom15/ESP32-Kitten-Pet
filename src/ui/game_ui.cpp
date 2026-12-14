@@ -2,14 +2,14 @@
 //  game_ui.cpp - page 2: the pet's room
 // =====================================================================
 #include <Arduino.h>
-#include "config.h"
+#include "../core/config.h"
 #include "game_ui.h"
 #include "display.h"
-#include "pet.h"
-#include "art.h"
-#include "widget_art.h"
-#include "util.h"
-#include "minigames.h"
+#include "../pet/pet.h"
+#include "../art/art.h"
+#include "../art/widget_art.h"
+#include "../core/util.h"
+#include "../pet/minigames.h"
 
 constexpr int BED_X = 4, BED_W = 88;         // cat bed (left side of the floor)
 constexpr int BOWL_X = 102, BOWL_W = 24;     // food bowl

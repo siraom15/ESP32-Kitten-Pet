@@ -2,7 +2,7 @@
 //  settings_store.h - user settings saved in flash (namespace "settings")
 // =====================================================================
 #pragma once
-#include "game_types.h"
+#include "../core/game_types.h"
 
 extern Settings opt;            // loaded in setup(), changed on the settings page
 

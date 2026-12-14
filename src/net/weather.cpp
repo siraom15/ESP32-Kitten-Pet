@@ -7,9 +7,9 @@
 #include <WiFiClientSecure.h>
 #include <ArduinoJson.h>
 #include <time.h>
-#include "config.h"
+#include "../core/config.h"
 #include "weather.h"
-#include "widget_art.h"
+#include "../art/widget_art.h"
 #include "settings_store.h"
 
 static WeatherData weather;                            // only touch inside weatherMux

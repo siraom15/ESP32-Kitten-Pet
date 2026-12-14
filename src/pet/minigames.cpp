@@ -9,13 +9,13 @@
 //  Both speed up as the time runs out.
 // =====================================================================
 #include <Arduino.h>
-#include "config.h"
+#include "../core/config.h"
 #include "minigames.h"
-#include "game_ui.h"
-#include "display.h"
+#include "../ui/game_ui.h"
+#include "../ui/display.h"
 #include "pet.h"
-#include "art.h"
-#include "util.h"
+#include "../art/art.h"
+#include "../core/util.h"
 
 // ---------- shared state ----------
 static uint32_t gameStart = 0, lastUpdate = 0, menuOpenedAt = 0;

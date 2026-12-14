@@ -4,7 +4,7 @@
 #pragma once
 #define LGFX_USE_V1
 #include <LovyanGFX.hpp>
-#include "config.h"
+#include "../core/config.h"
 
 class LGFX : public lgfx::LGFX_Device {
   lgfx::Panel_ST7789  _panel;

@@ -97,7 +97,9 @@ A wrong password does nothing; a failed upload restarts into the old program.
 Serial Monitor does not work over a network port. Windows Firewall may ask
 to allow the upload tool.
 
-## Build options (`config.h`)
+## Build options
+
+Options live in `src/core/config.h`.
 
 | Option | Meaning |
 |---|---|
@@ -108,38 +110,55 @@ to allow the upload tool.
 | `OTA_HOSTNAME` | Network name for upload over WiFi (`pixel-cat`) |
 | Mini game constants | Game length, win scores, frame rate |
 
-All tunable numbers live in `config.h`.
+All tunable numbers live in `src/core/config.h`.
 
 ## Files
 
+```
+pet-game/
+├── pet-game.ino          setup() and loop() only
+├── secrets.h             your WiFi / OTA passwords (not in git)
+├── README.md
+├── docs/images/          screenshots for this README
+└── src/
+    ├── core/   config.h, game_types.h, util.*
+    ├── pet/    pet.*, minigames.*
+    ├── ui/     display.*, game_ui.*, widget.*, settings_ui.*, input.*, backlight.*
+    ├── net/    pet_net.*, weather.*, settings_store.*
+    └── art/    art.h, widget_art.h
+```
+
 | File | Role |
 |---|---|
-| `pet-game.ino` | `setup()` and `loop()` only |
-| `config.h` | Constants and build options |
-| `game_types.h` | Enums and structs (Pet, Settings, WeatherData, ...) |
-| `display.*` | LovyanGFX setup, sprites, palettes, art drawing helpers |
-| `pet.*` | Pet rules, actions, save / load, offline catch-up |
-| `game_ui.*` | Game page (page 2) |
-| `minigames.*` | Mini games (Game icon) |
-| `widget.*` | Widget page (page 1) |
-| `settings_ui.*` | Settings page (page 3) |
-| `settings_store.*` | Settings in NVS, WiFi credentials, OTA password |
-| `weather.*` | Open-Meteo fetch (background task on core 0) |
-| `pet_net.*` | WiFi, clock (NTP), upload over WiFi (OTA) |
-| `input.*` | Touch: taps, swipes, long press, live touch for games |
-| `backlight.*` | Backlight on / dim / off |
-| `util.*` | Elapsed-time helper (`msSince`), clock text, reset reason |
-| `art.h`, `widget_art.h` | Pixel art (generated) |
-| `secrets.h` | Your WiFi / OTA passwords (not in git) |
-| `docs/images/` | Screenshots for this README |
+| `src/core/config.h` | Constants and build options |
+| `src/core/game_types.h` | Enums and structs (Pet, Settings, WeatherData, ...) |
+| `src/core/util.*` | Elapsed-time helper (`msSince`), clock text, reset reason |
+| `src/pet/pet.*` | Pet rules, actions, save / load, offline catch-up |
+| `src/pet/minigames.*` | Mini games (Game icon) |
+| `src/ui/display.*` | LovyanGFX setup, sprites, palettes, art drawing helpers |
+| `src/ui/game_ui.*` | Game page (page 2) |
+| `src/ui/widget.*` | Widget page (page 1) |
+| `src/ui/settings_ui.*` | Settings page (page 3) |
+| `src/ui/input.*` | Touch: taps, swipes, long press, live touch for games |
+| `src/ui/backlight.*` | Backlight on / dim / off |
+| `src/net/pet_net.*` | WiFi, clock (NTP), upload over WiFi (OTA) |
+| `src/net/weather.*` | Open-Meteo fetch (background task on core 0) |
+| `src/net/settings_store.*` | Settings in NVS, WiFi credentials, OTA password |
+| `src/art/art.h`, `src/art/widget_art.h` | Pixel art (generated) |
+
+Arduino compiles the sketch root and everything under `src/` (other folders
+such as `docs/` are ignored). Includes use paths relative to the including
+file, e.g. `#include "../core/config.h"`. Arduino IDE tabs show only the files
+in the sketch root; open files under `src/` with File > Open or another editor.
 
 ## Notes
 
 - **Do not name a sketch file like a core header** (ignoring case), e.g.
   `network.h`, `wifi.h`, `update.h`. On Windows the sketch folder is searched
   first, so it hides the core header and the WiFi library fails to compile.
-  That is why the network code is in `pet_net.*`.
-- After renaming or deleting a sketch file, the old copy can stay in the IDE
+  That is why the network code is in `pet_net.*`. (Files under `src/` are
+  safer, because only the sketch root is searched, but keep the rule anyway.)
+- After renaming, moving or deleting a sketch file, the old copy can stay in the IDE
   build cache (`%LOCALAPPDATA%\arduino\sketches\...`) and cause
   "multiple definition" link errors. Delete that cache folder to fix it.
 - Timers: always compare elapsed time with `msSince(now, since)`.

@@ -2,11 +2,11 @@
 //  backlight.cpp - brightness, auto dim, auto screen off
 // =====================================================================
 #include <Arduino.h>
-#include "config.h"
+#include "../core/config.h"
 #include "backlight.h"
 #include "display.h"
-#include "settings_store.h"
-#include "util.h"
+#include "../net/settings_store.h"
+#include "../core/util.h"
 
 uint32_t lastTouchMs = 0;
 int blNow = -1;

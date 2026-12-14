@@ -2,7 +2,7 @@
 //  settings_ui.h - page 3: settings (WiFi, display, pet, clock, weather, info)
 // =====================================================================
 #pragma once
-#include "game_types.h"
+#include "../core/game_types.h"
 
 extern SetScreen setScreen;     // which settings screen is open
 extern bool      setDirty;      // redraw on the next loop

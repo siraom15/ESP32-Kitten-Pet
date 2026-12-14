@@ -3,12 +3,12 @@
 // =====================================================================
 #include <Arduino.h>
 #include <Preferences.h>
-#include "config.h"
+#include "../core/config.h"
 #include "pet.h"
-#include "art.h"
-#include "util.h"
-#include "settings_store.h"
-#include "display.h"
+#include "../art/art.h"
+#include "../core/util.h"
+#include "../net/settings_store.h"
+#include "../ui/display.h"
 
 Pet  pet;
 bool dirty = false;
