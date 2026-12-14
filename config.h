@@ -60,7 +60,7 @@ inline constexpr const char* OFF_TXT[] = { "Never", "1 min", "5 min", "10 min", 
 constexpr int  N_DIM = 5, N_OFF = 5;
 const uint8_t  DIM_LEVEL_PCT = 10;          // brightness while dimmed
 const uint32_t NIGHT_DIM_SEC = 10;          // night dim: dim after 10 s without touch
-inline constexpr const char* FW_VERSION = "v10";
+inline constexpr const char* FW_VERSION = "v10.1";
 
 // ------------------------- Upload over WiFi (OTA) -------------------------
 // Turned on only when secrets.h has:   #define OTA_PASSWORD "your-password"
